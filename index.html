@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>億新釣蝦場｜現釣活蝦 × 代客料理</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0b1724;
+      color: #f5f5f5;
+    }
+
+    /* 頂端大圖區 */
+    header {
+      position: relative;
+      height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80")
+        center/cover no-repeat;
+      filter: brightness(0.45);
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(13, 27, 42, 0.7),
+        rgba(255, 123, 44, 0.35)
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 0 16px;
+    }
+
+    .hero-title {
+      font-size: 40px;
+      margin-bottom: 8px;
+      letter-spacing: 2px;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    /* 內容容器 */
+    .container {
+      width: 92%;
+      max-width: 960px;
+      margin: 32px auto 40px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: rgba(255, 123, 44, 0.15);
+      border: 1px solid rgba(255, 123, 44, 0.6);
+      color: #ffb78a;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 26px;
+      margin: 8px 0 12px;
+      color: #ffead8;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #d9e2ec;
+      margin: 0 0 10px;
+    }
+
+    .card {
+      background: rgba(15, 32, 52, 0.95);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .highlight {
+      color: #ffb78a;
+      font-weight: 600;
+    }
+
+    ul {
+      padding-left: 18px;
+      margin: 8px 0 0;
+      color: #d9e2ec;
+      font-size: 15px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* 兩欄佈局（桌機） */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 16px;
+    }
+
+    /* CTA & 按鈕 */
+    .btn-row {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: none;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease,
+        background 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: #ff7b2c;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(255, 123, 44, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      background: #ff6a09;
+      box-shadow: 0 8px 22px rgba(255, 123, 44, 0.55);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #ffb78a;
+      border: 1px solid rgba(255, 183, 138, 0.8);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 183, 138, 0.08);
+      transform: translateY(-1px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 13px;
+      color: #9fb3c8;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      background: #050b11;
+    }
+
+    /* RWD 手機調整 */
+    @media (max-width: 768px) {
+      header {
+        height: 310px;
+      }
+
+      .hero-title {
+        font-size: 30px;
+      }
+
+      .hero-sub {
+        font-size: 15px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .container {
+        margin-top: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Hero 區 -->
+  <header>
+    <div class="hero-content">
+      <div class="tag">現釣活蝦 × 代客料理</div>
+      <h1 class="hero-title">億新釣蝦場</h1>
+      <p class="hero-sub">
+        一手釣蝦、一手燒烤<br />
+        下竿、聚餐、唱歌，一站式的療癒夜生活
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 關於億新 -->
+    <section class="card">
+      <span class="tag">About</span>
+      <h2>關於億新釣蝦場</h2>
+      <p>
+        億新釣蝦場是許多人下班、聚會的
+        <span class="highlight">固定放空據點</span>。不論是情侶約會、同事聚餐，
+        還是全家帶小朋友來體驗釣蝦樂趣，在這裡都能找到專屬於你的步調。
+      </p>
+      <p>
+        現場提供寬敞蝦池、舒適座位、KTV 包廂與代客料理服務，讓你
+        <span class="highlight">從釣蝦、料理到上桌</span>，一次完整體驗。
+      </p>
+    </section>
+
+    <!-- 兩欄：特色 + 服務 -->
+    <section class="grid-2">
+      <div class="card">
+        <span class="tag">Highlight</span>
+        <h2>現釣活蝦 × 代客料理</h2>
+        <p>不會料理也沒關係，把蝦交給我們，你只要專心玩、專心吃。</p>
+        <ul>
+          <li>蝦池水質定期維護，活蝦健康飽滿</li>
+          <li>主廚現場代客料理，多種口味任你選</li>
+          <li>熱炒、烤蝦、湯品通通有，適合聚餐分食</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="tag">Service</span>
+        <h2>現場服務項目</h2>
+        <ul>
+          <li>🎣 釣蝦池｜多池位可選，適合新手與老手</li>
+          <li>🍤 代客料理｜香烤、蒜香、胡椒、檸檬…自由搭配</li>
+          <li>🎤 KTV 包廂｜釣蝦唱歌一次滿足（可預約）</li>
+          <li>👨‍👩‍👧‍👦 親子友善｜適合家庭、朋友聚會</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 營業資訊 / CTA -->
+    <section class="card">
+      <span class="tag">Info</span>
+      <h2>營業資訊 & 預約方式</h2>
+      <p><span class="highlight">電話：</span>07-000-0000（此處改成你的店家電話）</p>
+      <p><span class="highlight">地址：</span>高雄市 ○○區 ○○路 123 號（依實際修改）</p>
+      <p><span class="highlight">營業時間：</span>週一至週日 17:00 – 02:00</p>
+
+      <div class="btn-row">
+        <button
+          class="btn btn-primary"
+          onclick="alert('撥打電話預約：07-000-0000（請改成你的電話）');"
+        >
+          電話預約釣蝦
+        </button>
+
+        <a
+          class="btn btn-outline"
+          href="#"
+          onclick="alert('這裡之後可以放 Google Map 連結');"
+        >
+          查看 Google 地圖
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 億新釣蝦場示範頁｜此頁為練習用前端作品，可依實際店家資訊修改
+  </footer>
+</body>
+</html>
